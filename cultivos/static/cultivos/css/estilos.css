@@ -1,0 +1,60 @@
+/* ESTILOS GENERALES */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f2;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* TITULO */
+h1 {
+    color: #245c35;
+    font-size: 30px;
+}
+
+h2 {
+    color: #245c35;
+}
+
+/* BOTON PRINCIPAL */
+.boton {
+    display: inline-block;
+    background: #347a46;
+    color: white;
+    padding: 12px 18px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.boton:hover {
+    background: #245c35;
+}
+
+/* TARJETAS DE CULTIVOS */
+.tarjeta {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px #00000015;
+}
+
+/* ENLACES DE ACCIONES */
+.acciones a {
+    margin-right: 12px;
+    color: #347a46;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.acciones a:hover {
+    text-decoration: underline;
+}

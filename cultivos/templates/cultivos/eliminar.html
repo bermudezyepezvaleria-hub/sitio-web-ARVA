@@ -1,0 +1,36 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar cultivo | ARVA</title>
+    <link rel="stylesheet" href="{% static 'cultivos/css/estilos.css' %}">
+</head>
+<body>
+
+    <div class="contenedor">
+        <div class="tarjeta">
+            <h1>Eliminar cultivo</h1>
+
+            <p>
+                ¿Estás segura de que deseas eliminar el cultivo
+                <strong>{{ cultivo.nombre }}</strong>?
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="boton">
+                    Sí, eliminar
+                </button>
+            </form>
+
+            <a href="{% url 'listar_cultivos' %}">
+                Cancelar
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

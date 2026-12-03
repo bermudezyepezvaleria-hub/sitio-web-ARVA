@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultivos | ARVA</title>
+   {% load static %}
+
+<link rel="stylesheet" href="{% static 'cultivos/css/estilos.css' %}">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>ARVA - Gestión de Cultivos</h1>
+    <p>Administra los cultivos y lotes de tu finca agrícola.</p>
+
+    <a href="{% url 'agregar_cultivo' %}" class="boton">
+        + Registrar cultivo
+    </a>
+
+    {% for cultivo in cultivos %}
+
+        <div class="tarjeta">
+
+            <h2>{{ cultivo.nombre }}</h2>
+
+            <p><strong>Tipo:</strong> {{ cultivo.tipo }}</p>
+            <p><strong>Variedad:</strong> {{ cultivo.variedad }}</p>
+            <p><strong>Estado:</strong> {{ cultivo.estado }}</p>
+
+            <div class="acciones">
+                <a href="{% url 'detalle_cultivo' cultivo.id %}">
+                    Ver detalles
+                </a>
+
+                <a href="{% url 'editar_cultivo' cultivo.id %}">
+                    Editar
+                </a>
+
+                <a href="{% url 'eliminar_cultivo' cultivo.id %}">
+                    Eliminar
+                </a>
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p> Todavía no hay cultivos registrados. </p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

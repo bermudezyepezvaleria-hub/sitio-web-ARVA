@@ -1,0 +1,42 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del cultivo | ARVA</title>
+    <link rel="stylesheet" href="{% static 'cultivos/css/estilos.css' %}">
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Información del cultivo</h1>
+
+        <div class="tarjeta">
+            <h2>{{ cultivo.nombre }}</h2>
+
+            <p><strong>Tipo:</strong> {{ cultivo.tipo }}</p>
+            <p><strong>Variedad:</strong> {{ cultivo.variedad }}</p>
+            <p><strong>Fecha de siembra:</strong> {{ cultivo.fecha_siembra }}</p>
+            <p><strong>Estado:</strong> {{ cultivo.estado }}</p>
+            <p><strong>Descripción:</strong> {{ cultivo.descripcion }}</p>
+        </div>
+
+        <h2>Lotes asociados</h2>
+
+        {% for lote in lotes %}
+            <div class="tarjeta">
+                <h3>{{ lote.nombre }}</h3>
+                <p><strong>Área:</strong> {{ lote.area }}</p>
+                <p><strong>Ubicación:</strong> {{ lote.ubicacion }}</p>
+                <p><strong>Fecha de registro:</strong> {{ lote.fecha_registro }}</p>
+            </div>
+        {% empty %}
+            <p>Este cultivo todavía no tiene lotes registrados.</p>
+        {% endfor %}
+
+        <a href="{% url 'listar_cultivos' %}">Volver a cultivos</a>
+    </div>
+
+</body>
+</html>
