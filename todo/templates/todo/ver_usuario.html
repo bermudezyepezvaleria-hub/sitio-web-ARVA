@@ -1,0 +1,163 @@
+{% extends 'todo/layout.html' %}
+
+{# Heredo el diseño base (barra verde, encabezado y pie) #}
+
+{% block title %}Detalles del usuario | ARVA{% endblock %}
+
+
+{% block extra_css %}
+<style>
+
+    /* Tarjeta blanca donde van todos los datos */
+    .detalle-card {
+        background: white;
+        border-radius: 14px;
+        padding: 28px;
+        box-shadow: 0 3px 15px rgba(0,0,0,.05);
+    }
+
+    /* Título de Información personal con una línea abajo */
+    .detalle-card h3 {
+        color: var(--verde-oscuro);
+        font-size: 22px;
+        margin-bottom: 22px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #edf0ee;
+    }
+
+    /* Los datos van en 2 columnas para que no queden todos pegados */
+    .detalle-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 30px;
+    }
+
+    /* Texto pequeño gris arriba y el dato en negrita abajo */
+    .dato span {
+        display: block;
+        font-size: 13px;
+        color: #7d8981;
+        margin-bottom: 4px;
+    }
+    .dato strong { font-size: 16px; color: var(--texto); }
+
+    /* Etiqueta verde para el rol */
+    .etiqueta-rol {
+        padding: 6px 14px;
+        border-radius: 20px;
+        background: #dff3e5;
+        color: #178449;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    /* Etiqueta del estado: verde si está activo y roja si está inactivo */
+    .etiqueta-estado {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+    .etiqueta-estado.activo { background: #dff5e6; color: #168449; }
+    .etiqueta-estado.inactivo { background: #ffe1e1; color: #cf3030; }
+
+    /* Botones de abajo, uno al lado del otro */
+    .form-actions { display: flex; gap: 12px; margin-top: 28px; }
+
+    /* En pantallas pequeñas los datos pasan a una sola columna */
+    @media (max-width: 650px) {
+        .detalle-grid { grid-template-columns: 1fr; }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+{# Aquí va el título de la página y el botón Volver a la derecha #}
+<div class="page-header">
+    <div>
+        <h2 style="font-size:34px; color:var(--verde-oscuro);">Detalles del usuario</h2>
+        <p style="color:#4b5b51; margin-top:4px;">Consulta la información del usuario registrado en ARVA.</p>
+    </div>
+    <a href="{% url 'gestion_usuarios' %}" class="boton boton-verde">Volver</a>
+</div>
+
+
+{# Esta es la tarjeta blanca que encierra todo lo demás #}
+<div class="detalle-card">
+
+    <h3>Información personal</h3>
+
+    {# Aquí muestro los datos del usuario en la cuadrícula #}
+    <div class="detalle-grid">
+
+        {# Nombre del usuario #}
+        <div class="dato">
+            <span>Nombre completo</span>
+            <strong>{{ usuario.nombre }}</strong>
+        </div>
+
+        {# Correo del usuario #}
+        <div class="dato">
+            <span>Correo electrónico</span>
+            <strong>{{ usuario.correo }}</strong>
+        </div>
+
+        {# Rol con la etiqueta verde #}
+        <div class="dato">
+            <span>Rol</span>
+            <strong><span class="etiqueta-rol">{{ usuario.rol }}</span></strong>
+        </div>
+
+        {# Finca donde trabaja #}
+        <div class="dato">
+            <span>Finca</span>
+            <strong>{{ usuario.finca }}</strong>
+        </div>
+
+        {# Plan que tiene contratado #}
+        <div class="dato">
+            <span>Plan</span>
+            <strong>{{ usuario.plan }}</strong>
+        </div>
+
+        {# Estado: si es Activo sale verde, si no sale rojo #}
+        <div class="dato">
+            <span>Estado</span>
+            <strong>
+                <span class="etiqueta-estado {% if usuario.estado == 'Activo' %}activo{% else %}inactivo{% endif %}">
+                    {{ usuario.estado }}
+                </span>
+            </strong>
+        </div>
+
+        {# Fecha y hora en que se registró #}
+        <div class="dato">
+            <span>Fecha de registro</span>
+            <strong>{{ usuario.fecha_registro|date:"d/m/Y H:i" }}</strong>
+        </div>
+
+        {# Último acceso, si no hay dato muestra Sin registro #}
+        <div class="dato">
+            <span>Último acceso</span>
+            <strong>{{ usuario.ultimo_acceso|date:"d/m/Y H:i"|default:"Sin registro" }}</strong>
+        </div>
+
+        {# Última vez que se actualizó el usuario #}
+        <div class="dato">
+            <span>Última actualización</span>
+            <strong>{{ usuario.fecha_actualizacion|date:"d/m/Y H:i" }}</strong>
+        </div>
+
+    </div>
+
+    {# Botones de abajo, con el mismo estilo verde de agregar y editar #}
+    <div class="form-actions">
+        <a href="{% url 'editar_usuario' usuario.id %}" class="boton boton-verde">Editar usuario</a>
+        <a href="{% url 'gestion_usuarios' %}" class="boton boton-verde">Regresar al listado</a>
+    </div>
+
+</div>
+
+{% endblock %}

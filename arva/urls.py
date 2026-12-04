@@ -26,4 +26,7 @@ urlpatterns = [
     path('login/', views.iniciar_sesion, name='login'),
     path('dashboard/', views.dashboard, name='dashboard'),
     path('logout/', views.cerrar_sesion, name='logout'),
+
+    # Rutas de gestión de usuarios y tareas
+    path('', include('todo.urls')),
 ]

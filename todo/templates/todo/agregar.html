@@ -1,0 +1,140 @@
+
+
+{% extends 'todo/layout.html' %}
+
+{% block title %}Agregar usuario | ARVA{% endblock %}
+
+{% block content %}
+
+
+
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>Agregar usuario</h1>
+            <p>Registra un nuevo usuario en el sistema ARVA.</p>
+        </div>
+
+        <a href="{% url 'gestion_usuarios' %}" class="boton boton-verde
+        ">
+            Volver
+        </a>
+    </div>
+
+    <div class="form-card">
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    Por favor, revisa los campos del formulario.
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.nombre.id_for_label }}">Nombre completo</label>
+                {{ form.nombre }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.correo.id_for_label }}">Correo electrónico</label>
+                {{ form.correo }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.rol.id_for_label }}">Rol</label>
+                {{ form.rol }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.finca.id_for_label }}">Finca</label>
+                {{ form.finca }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.plan.id_for_label }}">Plan</label>
+                {{ form.plan }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.estado.id_for_label }}">Estado</label>
+                {{ form.estado }}
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'gestion_usuarios' %}" class="boton boton-verde">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="boton boton-verde">
+                    Guardar usuario
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{# ===== Estilos de la pantalla Agregar usuario ===== #}
+{% block extra_css %}
+<style>
+    /* ENCABEZADO: título a la izquierda y botón "Volver" a la derecha */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    /* Título principal en verde */
+    .page-header h1 {
+        font-size: 25px;
+        margin-bottom: 6px;
+        color: #1b5e20;
+    }
+
+    /* Texto descriptivo debajo del título */
+    .page-header p {
+        color: #829087;
+    }
+
+    /* CAMPOS: espacio entre cada campo del formulario */
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    /* Etiquetas (Nombre, Correo, Rol...) en verde y en negrita */
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 7px;
+        color: #1b5e20;
+    }
+
+    /* TARJETA: caja blanca que envuelve el formulario */
+    .form-card {
+        background: white;
+        border: 1px solid #e9efeb;
+        border-radius: 12px;
+        padding: 25px;
+    }
+
+    /* BOTONES: separa Cancelar y Guardar usuario */
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 22px;
+    }
+</style>
+{% endblock %}
+
+    
+    
+
+
+
+
