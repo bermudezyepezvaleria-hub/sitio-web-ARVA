@@ -1,0 +1,49 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | ARVA</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="login-image">
+            <img src="{% static 'img/logo-arva.png' %}" alt="Logo ARVA">
+            <h1>Bienvenido a ARVA</h1>
+            <p>La tecnología que hace crecer tu campo.</p>
+        </div>
+
+        <div class="login-form">
+            <h2>Iniciar sesión</h2>
+            <p>Ingresa tus credenciales para continuar.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Usuario</label>
+                <input type="text" name="username"
+                       placeholder="Ingresa tu usuario" required>
+
+                <label>Contraseña</label>
+                <input type="password" name="password"
+                       placeholder="Ingresa tu contraseña" required>
+
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+
+                <button type="submit">Ingresar</button>
+            </form>
+
+            <a href="/">Volver al inicio</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

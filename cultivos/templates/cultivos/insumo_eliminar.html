@@ -1,0 +1,41 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar insumo | ARVA</title>
+    <link rel="stylesheet" href="{% static 'cultivos/css/estilos.css' %}">
+</head>
+<body>
+
+<div class="contenedor">
+    <div class="tarjeta formulario-lote">
+        <h1>Eliminar insumo</h1>
+
+        <p>
+            ¿Estás seguro de que deseas eliminar
+            <strong>{{ insumo.nombre }}</strong>?
+        </p>
+
+        <p>Esta acción eliminará el registro del insumo de este lote.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="acciones-formulario">
+                <button type="submit" class="boton">
+                    Sí, eliminar insumo
+                </button>
+
+                <a href="{% url 'listar_cultivos' %}" class="boton-secundario">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

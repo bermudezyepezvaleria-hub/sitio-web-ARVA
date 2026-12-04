@@ -1,36 +1,46 @@
-{% load static %}
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Eliminar cultivo | ARVA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inactivar lote | ARVA</title>
     <link rel="stylesheet" href="{% static 'cultivos/css/estilos.css' %}">
 </head>
 <body>
 
-    <div class="contenedor">
-        <div class="tarjeta">
-            <h1>Eliminar cultivo</h1>
+<div class="contenedor">
+    <div class="tarjeta formulario-lote">
 
-            <p>
-                ¿Estás segura de que deseas eliminar el cultivo
-                <strong>{{ cultivo.nombre }}</strong>?
-            </p>
+        <h1>Inactivar lote</h1>
 
-            <form method="POST">
-                {% csrf_token %}
+        <p>
+            ¿Estás segura de que deseas inactivar el lote
+            <strong>{{ cultivo.nombre }}</strong>?
+        </p>
 
+        <p>
+            El lote dejará de aparecer entre los lotes activos,
+            pero su información se conservará en el sistema.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="acciones-formulario">
                 <button type="submit" class="boton">
-                    Sí, eliminar
+                    Sí, inactivar lote
                 </button>
-            </form>
 
-            <a href="{% url 'listar_cultivos' %}">
-                Cancelar
-            </a>
-        </div>
+                <a href="{% url 'listar_cultivos' %}" class="boton-secundario">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
     </div>
+</div>
 
 </body>
 </html>

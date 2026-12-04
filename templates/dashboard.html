@@ -1,0 +1,190 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ARVA</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body>
+<div class="dashboard">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <img src="{% static 'img/logo-arva.png' %}" alt="Logo ARVA">
+            <h2>ARVA</h2>
+        </div>
+
+        <p class="menu-title">MENÚ PRINCIPAL</p>
+
+        <nav class="sidebar-menu">
+            <a href="#" class="active">🏠 Dashboard</a>
+            <a href="/cultivos/">🌱 Cultivos</a>
+            <a href="#">📦 Inventario</a>
+            <a href="#">👨‍🌾 Trabajadores</a>
+            <a href="#">📊 Reportes</a>
+            <a href="#">🤖 Predicciones con IA</a>
+            <a href="#">🌦️ Clima</a>
+            <a href="#">🔔 Notificaciones</a>
+            <a href="#">⚙️ Configuración</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#">👤 Perfil</a>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">🚪 Cerrar sesión</button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Resumen general de tu actividad agrícola.</p>
+            </div>
+
+            <div class="user-info">
+                <span>👤</span>
+                <strong>{{ request.user.username }}</strong>
+            </div>
+        </header>
+
+        <!-- BIENVENIDA -->
+        <section class="welcome">
+            <div>
+                <span>GESTIÓN AGRÍCOLA INTELIGENTE</span>
+                <h1>¡Bienvenido a ARVA!</h1>
+                <p>
+                    Administra tus fincas, organiza tus cultivos
+                    y controla tus recursos desde un solo lugar.
+                </p>
+            </div>
+            <img src="{% static 'img/logo-arva.png' %}" alt="ARVA">
+        </section>
+
+        <!-- INDICADORES -->
+        <section class="dashboard-section">
+            <h2>Resumen general</h2>
+            <p>Indicadores principales de tu finca.</p>
+
+            <div class="indicadores-grid">
+
+                <article class="indicador">
+                    <span>🌱</span>
+                    <small>Lotes activos</small>
+                    <h3>{{ total_lotes }}</h3>
+                    <p>Lotes registrados</p>
+                </article>
+
+                <article class="indicador">
+                    <span>🌾</span>
+                    <small>Cultivos</small>
+                    <h3>{{ total_cultivos }}</h3>
+                    <p>Cultivos registrados</p>
+                </article>
+
+                <article class="indicador">
+                    <span>👨‍🌾</span>
+                    <small>Trabajadores</small>
+                    <h3>{{ total_trabajadores }}</h3>
+                    <p>Trabajadores activos</p>
+                </article>
+
+                <article class="indicador">
+                    <span>📦</span>
+                    <small>Insumos</small>
+                    <h3>{{ total_insumos }}</h3>
+                    <p>Insumos registrados</p>
+                </article>
+
+                <article class="indicador">
+                    <span>📐</span>
+                    <small>Área cultivada</small>
+                    <h3>{{ total_hectareas|floatformat:2 }}</h3>
+                    <p>Hectáreas registradas</p>
+                </article>
+
+                <article class="indicador">
+                    <span>📋</span>
+                    <small>Actividades</small>
+                    <h3>{{ actividades_recientes|length }}</h3>
+                    <p>Últimas actividades</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- INFORMACIÓN AGRÍCOLA -->
+
+        <section class="dashboard-informacion">
+
+            <!-- ACTIVIDAD RECIENTE -->
+            <div class="panel-dashboard">
+                <div class="panel-titulo">
+                    <h2>Actividad reciente</h2>
+                    <span>Últimos registros</span>
+                </div>
+
+                {% for actividad in actividades_recientes %}
+                    <div class="actividad-item">
+                        <div class="actividad-icono">🌱</div>
+                        <div>
+                            <strong>{{ actividad.nombre }}</strong>
+                            <p>
+                                Lote: {{ actividad.lote.nombre }}
+                            </p>
+                            <small>{{ actividad.fecha|date:"d/m/Y" }}</small>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="sin-datos">
+                        Todavía no hay actividades registradas.
+                    </p>
+                {% endfor %}
+            </div>
+
+            <!-- PRÓXIMAS ACTIVIDADES -->
+            <div class="panel-dashboard">
+                <div class="panel-titulo">
+                    <h2>Próximas actividades</h2>
+                    <span>Agenda agrícola</span>
+                </div>
+
+                {% for actividad in proximas_actividades %}
+                    <div class="actividad-item">
+                        <div class="actividad-icono">📅</div>
+                        <div>
+                            <strong>{{ actividad.nombre }}</strong>
+                            <p>
+                                Lote: {{ actividad.lote.nombre }}
+                            </p>
+                            <small>{{ actividad.fecha|date:"d/m/Y" }}</small>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="sin-datos">
+                        No hay próximas actividades programadas.
+                    </p>
+                {% endfor %}
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            ARVA - Tecnología que hace crecer tu campo
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>

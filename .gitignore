@@ -1,3 +1,4 @@
 venvale/
 __pycache__/
 *.py[cod]
+*.sqlite3

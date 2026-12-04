@@ -1,42 +1,155 @@
-{% load static %}
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Detalle del cultivo | ARVA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del lote | ARVA</title>
     <link rel="stylesheet" href="{% static 'cultivos/css/estilos.css' %}">
 </head>
 <body>
 
-    <div class="contenedor">
-        <h1>Información del cultivo</h1>
+<div class="contenedor">
 
-        <div class="tarjeta">
-            <h2>{{ cultivo.nombre }}</h2>
-
-            <p><strong>Tipo:</strong> {{ cultivo.tipo }}</p>
-            <p><strong>Variedad:</strong> {{ cultivo.variedad }}</p>
-            <p><strong>Fecha de siembra:</strong> {{ cultivo.fecha_siembra }}</p>
-            <p><strong>Estado:</strong> {{ cultivo.estado }}</p>
-            <p><strong>Descripción:</strong> {{ cultivo.descripcion }}</p>
+    <header class="encabezado">
+        <div>
+            <h1>{{ lote.nombre }}</h1>
+            <p class="descripcion">Información completa del lote agrícola.</p>
         </div>
 
-        <h2>Lotes asociados</h2>
+        <div class="acciones">
+            <a href="{% url 'agregar_trabajador' %}" class="boton">
+                + Registrar trabajador
+            </a>
 
-        {% for lote in lotes %}
-            <div class="tarjeta">
-                <h3>{{ lote.nombre }}</h3>
-                <p><strong>Área:</strong> {{ lote.area }}</p>
-                <p><strong>Ubicación:</strong> {{ lote.ubicacion }}</p>
-                <p><strong>Fecha de registro:</strong> {{ lote.fecha_registro }}</p>
+            <a href="{% url 'agregar_insumo' %}" class="boton">
+                + Registrar insumo
+            </a>
+
+            <a href="{% url 'agregar_actividad' %}" class="boton">
+                + Registrar actividad
+            </a>
+
+            <a href="{% url 'listar_cultivos' %}" class="boton-secundario">
+                Volver a cultivos
+            </a>
+        </div>
+    </header>
+
+    <!-- INFORMACIÓN GENERAL -->
+    <section class="tarjeta">
+        <h2>Información general</h2>
+
+        <p><strong>Cultivo:</strong> {{ cultivo.nombre }}</p>
+        <p><strong>Tipo:</strong> {{ cultivo.tipo }}</p>
+        <p><strong>Variedad:</strong> {{ cultivo.variedad|default:"No especificada" }}</p>
+        <p><strong>Área:</strong> {{ lote.area }} hectáreas</p>
+        <p><strong>Ubicación:</strong> {{ lote.ubicacion }}</p>
+        <p><strong>Fecha de siembra:</strong> {{ lote.fecha_siembra|default:"No registrada" }}</p>
+        <p><strong>Cosecha estimada:</strong> {{ lote.fecha_cosecha_estimada|default:"No registrada" }}</p>
+        <p><strong>Estado:</strong> {{ cultivo.estado }}</p>
+
+        <div class="progreso-info">
+            <strong>Progreso del cultivo</strong>
+            <span>{{ lote.progreso }}%</span>
+        </div>
+
+        <div class="barra-progreso">
+            <div class="progreso-actual" data-progreso="{{ lote.progreso }}"></div>
+        </div>
+    </section>
+
+    <!-- TRABAJADORES -->
+    <section class="tarjeta">
+        <h2>Trabajadores asignados</h2>
+
+        {% for trabajador in trabajadores %}
+            <div class="elemento-detalle">
+                <h3>{{ trabajador.nombre }}</h3>
+
+                <p><strong>Cargo:</strong> {{ trabajador.cargo }}</p>
+                <p><strong>Teléfono:</strong> {{ trabajador.telefono }}</p>
+                <p><strong>Identificación:</strong> {{ trabajador.identificacion }}</p>
+
+                <div class="acciones">
+                    <a href="{% url 'editar_trabajador' trabajador.id %}" class="boton">
+                        Editar
+                    </a>
+
+                    <a href="{% url 'eliminar_trabajador' trabajador.id %}" class="boton-secundario">
+                        Inactivar
+                    </a>
+                </div>
             </div>
         {% empty %}
-            <p>Este cultivo todavía no tiene lotes registrados.</p>
+            <p>No hay trabajadores asignados a este lote.</p>
         {% endfor %}
+    </section>
 
-        <a href="{% url 'listar_cultivos' %}">Volver a cultivos</a>
-    </div>
+    <!-- INSUMOS -->
+    <section class="tarjeta">
+        <h2>Insumos utilizados</h2>
+
+        {% for insumo in insumos %}
+            <div class="elemento-detalle">
+                <h3>{{ insumo.nombre }}</h3>
+
+                <p><strong>Cantidad:</strong> {{ insumo.cantidad }} {{ insumo.unidad }}</p>
+                <p><strong>Fecha de aplicación:</strong> {{ insumo.fecha_aplicacion }}</p>
+                <p><strong>Observaciones:</strong> {{ insumo.observaciones|default:"Sin observaciones" }}</p>
+
+                <div class="acciones">
+                    <a href="{% url 'editar_insumo' insumo.id %}" class="boton">
+                        Editar
+                    </a>
+
+                    <a href="{% url 'eliminar_insumo' insumo.id %}" class="boton-secundario">
+                        Eliminar
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No hay insumos registrados para este lote.</p>
+        {% endfor %}
+    </section>
+
+    <!-- ACTIVIDADES -->
+    <section class="tarjeta">
+    <h2>Actividades realizadas</h2>
+
+    {% for actividad in actividades %}
+        <div class="elemento-detalle">
+            <h3>{{ actividad.nombre }}</h3>
+
+            <p><strong>Descripción:</strong> {{ actividad.descripcion|default:"Sin descripción" }}</p>
+            <p><strong>Fecha:</strong> {{ actividad.fecha }}</p>
+            <p><strong>Responsable:</strong> {{ actividad.responsable|default:"No asignado" }}</p>
+            <p><strong>Observaciones:</strong> {{ actividad.observaciones|default:"Sin observaciones" }}</p>
+
+            <div class="acciones">
+                <a href="{% url 'editar_actividad' actividad.id %}" class="boton">
+                    Editar
+                </a>
+
+                <a href="{% url 'eliminar_actividad' actividad.id %}" class="boton-secundario">
+                    Eliminar
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <p>No hay actividades registradas para este lote.</p>
+    {% endfor %}
+</section>
+
+</div>
+
+<script>
+    document.querySelectorAll('.progreso-actual').forEach(barra => {
+        const progreso = Number(barra.dataset.progreso);
+        barra.style.width = `${Math.min(100, Math.max(0, progreso))}%`;
+    });
+</script>
 
 </body>
 </html>

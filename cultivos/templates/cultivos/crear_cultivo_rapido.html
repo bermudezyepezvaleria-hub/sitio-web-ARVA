@@ -1,0 +1,61 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo cultivo | ARVA</title>
+    <link rel="stylesheet" href="{% static 'cultivos/css/estilos.css' %}">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <header class="encabezado">
+        <div>
+            <h1>Registrar nuevo cultivo</h1>
+            <p class="descripcion">
+                Agrega un cultivo para utilizarlo en tus lotes agrícolas.
+            </p>
+        </div>
+
+        <a href="{% url 'agregar_lote' %}" class="boton-secundario">
+            Volver al registro de lote
+        </a>
+    </header>
+
+    <div class="tarjeta formulario-lote">
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for campo in formulario %}
+                <div class="campo-formulario">
+                    <label for="{{ campo.id_for_label }}">
+                        {{ campo.label }}
+                    </label>
+
+                    {{ campo }}
+
+                    {% for error in campo.errors %}
+                        <span class="error-formulario">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="acciones-formulario">
+                <button type="submit" class="boton">
+                    Guardar cultivo
+                </button>
+
+                <a href="{% url 'agregar_lote' %}" class="boton-secundario">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

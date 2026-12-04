@@ -1,59 +1,173 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cultivos | ARVA</title>
-   {% load static %}
-
-<link rel="stylesheet" href="{% static 'cultivos/css/estilos.css' %}">
+    <title>Gestión de Cultivos | ARVA</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'cultivos/css/estilos.css' %}">
 </head>
-
 <body>
 
-<div class="contenedor">
+<div class="dashboard">
 
-    <h1>ARVA - Gestión de Cultivos</h1>
-    <p>Administra los cultivos y lotes de tu finca agrícola.</p>
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
 
-    <a href="{% url 'agregar_cultivo' %}" class="boton">
-        + Registrar cultivo
-    </a>
-
-    {% for cultivo in cultivos %}
-
-        <div class="tarjeta">
-
-            <h2>{{ cultivo.nombre }}</h2>
-
-            <p><strong>Tipo:</strong> {{ cultivo.tipo }}</p>
-            <p><strong>Variedad:</strong> {{ cultivo.variedad }}</p>
-            <p><strong>Estado:</strong> {{ cultivo.estado }}</p>
-
-            <div class="acciones">
-                <a href="{% url 'detalle_cultivo' cultivo.id %}">
-                    Ver detalles
-                </a>
-
-                <a href="{% url 'editar_cultivo' cultivo.id %}">
-                    Editar
-                </a>
-
-                <a href="{% url 'eliminar_cultivo' cultivo.id %}">
-                    Eliminar
-                </a>
-            </div>
-
+        <div class="sidebar-logo">
+            <img src="{% static 'img/logo-arva.png' %}" alt="Logo ARVA">
+            <h2>ARVA</h2>
         </div>
 
-    {% empty %}
+        <p class="menu-title">MENÚ PRINCIPAL</p>
 
-        <p> Todavía no hay cultivos registrados. </p>
+        <nav class="sidebar-menu">
+            <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+            <a href="{% url 'listar_cultivos' %}" class="active">🌱 Cultivos</a>
+            <a href="#">📦 Inventario</a>
+            <a href="#">👨‍🌾 Trabajadores</a>
+            <a href="#">📊 Reportes</a>
+            <a href="#">🤖 Predicciones con IA</a>
+            <a href="#">🌦️ Clima</a>
+            <a href="#">🔔 Notificaciones</a>
+            <a href="#">⚙️ Configuración</a>
+        </nav>
 
-    {% endfor %}
+        <div class="sidebar-bottom">
+            <a href="#">👤 Perfil</a>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">🚪 Cerrar sesión</button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Gestión de Cultivos</h2>
+                <p>Administra y supervisa los lotes de tu finca agrícola.</p>
+            </div>
+
+            <div class="user-info">
+                <span>👤</span>
+                <strong>{{ request.user.username }}</strong>
+            </div>
+        </header>
+
+        <!-- BUSCADOR Y FILTROS -->
+        <section class="filtros">
+            <input type="text" id="buscador" placeholder="Buscar lote o cultivo...">
+
+            <select id="filtroEstado">
+                <option value="">Todos los cultivos</option>
+                <option value="En crecimiento">En crecimiento</option>
+                <option value="En siembra">En siembra</option>
+                <option value="Cosechado">Cosechado</option>
+            </select>
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="encabezado-cultivos">
+    <h2>Mis lotes</h2>
+
+    <a href="{% url 'agregar_lote' %}" class="boton">
+        + Nuevo lote
+    </a>
+</div>
+
+            <div class="lista-cultivos" id="listaLotes">
+
+                {% for lote in lotes %}
+
+                    <article class="tarjeta lote-card">
+
+                        <div class="lote-encabezado">
+                            <span class="etiqueta">LOTE AGRÍCOLA</span>
+                            <span class="estado">{{ lote.cultivo.estado }}</span>
+                        </div>
+
+                        <h2>{{ lote.nombre }}</h2>
+
+                        <p><strong>Cultivo:</strong> {{ lote.cultivo.nombre }}</p>
+                        <p><strong>Variedad:</strong> {{ lote.cultivo.variedad|default:"No especificada" }}</p>
+                        <p><strong>Área:</strong> {{ lote.area }} hectáreas</p>
+                        <p><strong>Ubicación:</strong> {{ lote.ubicacion }}</p>
+
+                        <div class="progreso-info">
+                            <strong>Progreso del cultivo</strong>
+                            <span>{{ lote.progreso }}%</span>
+                        </div>
+
+                        <div class="barra-progreso">
+                            <div class="progreso-actual"
+                                 data-progreso="{{ lote.progreso|default:0 }}">
+                            </div>
+                        </div>
+
+                        <div class="acciones">
+                            <a href="{% url 'detalle_cultivo' lote.id %}">Ver detalles</a>
+                            <a href="{% url 'editar_cultivo' lote.id %}">Editar</a>
+                            <a href="{% url 'eliminar_cultivo' lote.id %}">Inactivar</a>
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="sin-cultivos">
+                        <h3>No hay lotes registrados</h3>
+                        <p>Registra tu primer lote para comenzar a gestionar tu finca.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            ARVA - Tecnología que hace crecer tu campo
+        </footer>
+
+    </main>
 
 </div>
+
+<script>
+    const buscador = document.getElementById('buscador');
+    const filtroEstado = document.getElementById('filtroEstado');
+    const tarjetas = document.querySelectorAll('.lote-card');
+
+    document.querySelectorAll('.progreso-actual').forEach(barra => {
+        const progreso = Number(barra.dataset.progreso);
+        barra.style.width = `${Math.min(100, Math.max(0, progreso))}%`;
+    });
+
+    function filtrarLotes() {
+        const texto = buscador.value.toLowerCase();
+        const estado = filtroEstado.value.toLowerCase();
+
+        tarjetas.forEach(tarjeta => {
+            const contenido = tarjeta.textContent.toLowerCase();
+            const coincideTexto = contenido.includes(texto);
+            const coincideEstado = !estado || contenido.includes(estado);
+
+            tarjeta.style.display =
+                coincideTexto && coincideEstado ? '' : 'none';
+        });
+    }
+
+    buscador.addEventListener('input', filtrarLotes);
+    filtroEstado.addEventListener('change', filtrarLotes);
+</script>
 
 </body>
 </html>

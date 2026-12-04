@@ -1,0 +1,41 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inactivar trabajador | ARVA</title>
+    <link rel="stylesheet" href="{% static 'cultivos/css/estilos.css' %}">
+</head>
+<body>
+
+<div class="contenedor">
+    <div class="tarjeta formulario-lote">
+        <h1>Inactivar trabajador</h1>
+
+        <p>
+            ¿Estás seguro de que deseas inactivar a
+            <strong>{{ trabajador.nombre }}</strong>?
+        </p>
+
+        <p>El trabajador dejará de aparecer entre los trabajadores activos.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="acciones-formulario">
+                <button type="submit" class="boton">
+                    Sí, inactivar trabajador
+                </button>
+
+                <a href="{% url 'listar_cultivos' %}" class="boton-secundario">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

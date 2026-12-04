@@ -1,0 +1,308 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARVA | Gestión Agrícola Inteligente</title>
+    <link rel="stylesheet" href="{% static 'css/landing.css' %}">
+</head>
+
+<body>
+
+    <!-- MENÚ PRINCIPAL -->
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="{% static 'img/logo-arva.png' %}" alt="Logo ARVA">
+            <span>ARVA</span>
+        </a>
+
+        <nav class="nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#caracteristicas">Características</a>
+            <a href="#planes">Planes</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+      <a href="{% url 'login' %}" class="login">Iniciar sesión</a>
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+                <span class="hero-tag">GESTIÓN AGRÍCOLA INTELIGENTE</span>
+
+                <h1>
+                    La tecnología que hace crecer tu campo
+                </h1>
+
+                <p>
+                    Administra tus cultivos, controla tus lotes
+                    y organiza tus recursos desde un solo lugar.
+                    Con ARVA, tu gestión agrícola es más sencilla.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#caracteristicas" class="btn-primary">
+                        Conoce ARVA
+                    </a>
+
+                    <a href="#nosotros" class="btn-secondary">
+                        Descubre más
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOSOTROS -->
+        <section class="about" id="nosotros">
+            <div class="about-text">
+                <span class="section-tag">CONOCE NUESTRA PLATAFORMA</span>
+                <h2>¿Qué es ARVA?</h2>
+
+                <p>
+                    ARVA es un sistema de gestión agrícola que permite
+                    a productores y administradores de fincas organizar
+                    y controlar la información de sus cultivos, lotes,
+                    insumos y trabajadores.
+                </p>
+
+                <p>
+                    Nuestro propósito es facilitar la administración
+                    del campo mediante herramientas tecnológicas que
+                    apoyen la toma de decisiones.
+                </p>
+            </div>
+
+            <div class="about-image">
+                <img src="{% static 'img/agricultura-inteligente.jpg' %}" alt="Cultivo agrícola de arroz">
+            </div>
+        </section>
+
+        <!-- CARACTERÍSTICAS -->
+        <section class="features" id="caracteristicas">
+            <div class="section-heading">
+                <span class="section-tag">LO QUE OFRECEMOS</span>
+                <h2>Todo tu campo en un solo lugar</h2>
+                <p>Herramientas para organizar y administrar tu finca agrícola.</p>
+            </div>
+
+            <div class="cards">
+                <article class="card">
+                    <div class="card-icon">🌱</div>
+                    <h3>Gestión de cultivos</h3>
+                    <p>Registra tus cultivos, administra tus lotes y consulta su información.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">👨‍🌾</div>
+                    <h3>Trabajadores</h3>
+                    <p>Organiza la información de los trabajadores que participan en tus lotes.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">📦</div>
+                    <h3>Inventario</h3>
+                    <p>Controla los insumos y recursos utilizados en tu finca.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Reportes</h3>
+                    <p>Consulta información organizada para apoyar tus decisiones.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🌦️</div>
+                    <h3>Clima e IA</h3>
+                    <p>Accede a herramientas de clima y predicción agrícola con IA.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">📅</div>
+                    <h3>Calendario</h3>
+                    <p>Organiza actividades y recordatorios de tus labores agrícolas.</p>
+                </article>
+            </div>
+        </section>
+
+<!-- SECCIÓN TECNOLOGÍA AGRÍCOLA -->
+<section class="technology">
+
+    <div class="technology-image">
+        <img src="{% static 'img/campo.jpg' %}" alt="Cultivos agrícolas">
+        <div class="image-label">
+            <span>🌱</span>
+            <div>
+                <strong>ARVA</strong>
+                <p>Tecnología para el campo</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="technology-content">
+        <span class="section-tag">INNOVACIÓN PARA EL CAMPO</span>
+
+        <h2>La tecnología también hace crecer tu campo</h2>
+
+        <p>
+            Con ARVA puedes organizar la información de tus fincas,
+            consultar tus cultivos y llevar un mejor control de
+            las actividades agrícolas desde un solo lugar.
+        </p>
+
+        <div class="technology-item">
+            <span>✓</span>
+            <p>Información organizada de tus lotes.</p>
+        </div>
+
+        <div class="technology-item">
+            <span>✓</span>
+            <p>Control de trabajadores e insumos.</p>
+        </div>
+
+        <div class="technology-item">
+            <span>✓</span>
+            <p>Herramientas tecnológicas para apoyar tus decisiones.</p>
+        </div>
+
+        <a href="#caracteristicas" class="btn-primary">
+            Conoce nuestras herramientas
+        </a>
+    </div>
+
+</section>
+
+        <!-- PLANES -->
+        <section class="plans" id="planes">
+            <div class="section-heading">
+                <span class="section-tag">ELIGE TU PLAN</span>
+                <h2>Planes de ARVA</h2>
+                <p>Encuentra la opción que se adapta a las necesidades de tu finca.</p>
+            </div>
+
+            <div class="plans-container">
+
+                <article class="plan-card">
+                    <h3>Plan Free</h3>
+                    <p class="plan-description">Para comenzar a organizar tu finca.</p>
+
+                    <ul>
+                        <li>Gestión de insumos</li>
+                        <li>Control de cultivos</li>
+                        <li>Hasta 3 lotes</li>
+                        <li>Soporte por correo</li>
+                    </ul>
+
+                    <a href="#" class="btn-plan">Plan gratuito</a>
+                </article>
+
+                <article class="plan-card premium">
+                    <span class="plan-label">MÁS COMPLETO</span>
+                    <h3>Plan Premium</h3>
+                    <p class="plan-price">$40.000 <small>COP / mes</small></p>
+
+                    <ul>
+                        <li>Todo lo incluido en Free</li>
+                        <li>Gestión de trabajadores</li>
+                        <li>Clima y predicción con IA</li>
+                        <li>Calendario de recordatorios</li>
+                        <li>Lotes ilimitados</li>
+                        <li>Soporte prioritario</li>
+                    </ul>
+
+                    <p class="annual-price">$476.000 COP al año</p>
+                    <a href="#" class="btn-plan">Elegir Premium</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="contact" id="contacto">
+            <div class="section-heading">
+                <span class="section-tag">ESTAMOS PARA AYUDARTE</span>
+                <h2>Contáctanos</h2>
+                <p>¿Tienes preguntas sobre ARVA? Escríbenos.</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Hagamos crecer tu campo</h3>
+                    <p>Conoce cómo la tecnología puede ayudarte a organizar tu finca agrícola.</p>
+                    <p>📍 Ibagué, Tolima - Colombia</p>
+                    <p>🌱 ARVA - Tecnología que hace crecer tu campo</p>
+                </div>
+
+                <form class="contact-form">
+                    <input type="text" placeholder="Nombre" required>
+                    <input type="email" placeholder="Correo electrónico" required>
+                    <textarea placeholder="Escribe tu mensaje" rows="5" required></textarea>
+                    <button type="button">Enviar mensaje</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <div>
+            <h3>ARVA</h3>
+            <p>Tecnología que hace crecer tu campo</p>
+        </div>
+
+        <p>Ibagué, Tolima - Colombia</p>
+        <p>Gestión agrícola inteligente</p>
+    </footer>
+
+<!-- ASISTENTE IA ARVA -->
+<div class="ai-chat">
+    <button class="ai-chat-button" id="aiChatButton" type="button">
+        <span class="ai-icon">✦</span>
+        <span>Chat con IA</span>
+    </button>
+
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="ai-chat-header">
+            <div>
+                <strong>Asistente ARVA</strong>
+                <p>Tu aliado para el campo 🌱</p>
+            </div>
+            <button id="closeChat" type="button">×</button>
+        </div>
+
+        <div class="ai-chat-body">
+            <div class="ai-message">
+                ¡Hola! 👋 Soy el asistente de ARVA.
+                ¿En qué puedo ayudarte hoy?
+            </div>
+        </div>
+
+        <div class="ai-chat-input">
+            <input type="text" placeholder="Escribe tu mensaje...">
+            <button type="button">➤</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const chatButton = document.getElementById('aiChatButton');
+    const chatWindow = document.getElementById('aiChatWindow');
+    const closeChat = document.getElementById('closeChat');
+
+    chatButton.addEventListener('click', function () {
+        chatWindow.classList.toggle('active');
+    });
+
+    closeChat.addEventListener('click', function () {
+        chatWindow.classList.remove('active');
+    });
+</script>
+
+</body>
+</html>

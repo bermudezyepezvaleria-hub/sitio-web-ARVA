@@ -17,9 +17,13 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
+from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', views.landing, name='landing'),
     path('cultivos/', include('cultivos.urls')),
+    path('login/', views.iniciar_sesion, name='login'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('logout/', views.cerrar_sesion, name='logout'),
 ]
-
