@@ -1,0 +1,27 @@
+{% extends 'todo/layout.html' %}
+
+{% block title %}Editar tarea | ARVA{% endblock %}
+
+{% block content %}
+<section class="tarjeta formulario-tarea">
+    <h2>Editar tarea</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <a href="{% url 'home' %}" class="boton boton-gris">Cancelar</a>
+            <button type="submit" class="boton boton-verde">Guardar cambios</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .formulario-tarea { max-width: 640px; }
+    .formulario-tarea h2 { margin-bottom: 20px; }
+    .formulario-tarea p { margin-bottom: 18px; }
+    .formulario-tarea label { display: block; font-weight: 600; }
+    .form-actions { display: flex; gap: 10px; }
+</style>
+{% endblock %}
