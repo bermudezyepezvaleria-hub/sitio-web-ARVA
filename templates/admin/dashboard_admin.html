@@ -1,0 +1,177 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel administrativo | ARVA</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f3f7f4; color: #1c2b23; }
+        .app { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #0c5a30, #073d20);
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; padding: 0 10px; }
+        .logo img { width: 48px; height: 48px; object-fit: contain; }
+        .logo h2 { font-size: 27px; }
+
+        .menu { display: flex; flex-direction: column; gap: 9px; }
+        .menu a {
+            display: flex; align-items: center; gap: 13px;
+            padding: 14px; color: white; text-decoration: none;
+            border-radius: 10px;
+        }
+        .menu a:hover, .menu a.activo { background: #159b50; }
+        .menu i { font-size: 20px; }
+
+        .contenido { flex: 1; min-width: 0; }
+        .topbar {
+            background: white; padding: 20px 30px;
+            display: flex; justify-content: space-between;
+            align-items: center; box-shadow: 0 2px 12px rgba(0,0,0,.05);
+        }
+        .topbar h1 { color: #0a4d2b; font-size: 25px; }
+        .perfil { font-weight: bold; color: #0a4d2b; }
+
+        main { padding: 35px; }
+        .bienvenida { margin-bottom: 30px; }
+        .bienvenida h2 { color: #0a4d2b; margin-bottom: 9px; }
+        .bienvenida p { color: #65736a; }
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px; margin-bottom: 30px;
+        }
+        .tarjeta {
+            background: white; padding: 25px; border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.05);
+        }
+        .tarjeta i { font-size: 30px; color: #159b50; }
+        .tarjeta h3 { margin: 15px 0 8px; color: #0a4d2b; }
+        .tarjeta p { color: #65736a; font-size: 14px; }
+
+        .boton {
+            display: inline-block; background: #159b50; color: white;
+            text-decoration: none; padding: 12px 18px;
+            border-radius: 9px; margin-top: 15px;
+        }
+        .boton:hover { background: #0a4d2b; }
+
+        .acceso {
+            background: white; padding: 28px; border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.05);
+        }
+        .acceso h3 { color: #0a4d2b; margin-bottom: 12px; }
+
+        footer { padding: 20px 30px; color: #52645a; font-size: 14px; }
+
+        @media(max-width: 750px) {
+            .sidebar { width: 75px; padding: 20px 8px; }
+            .logo h2, .menu span { display: none; }
+            main { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="{% static 'img/logo-arva.png' %}" alt="ARVA">
+            <h2>ARVA</h2>
+        </div>
+
+        <nav class="menu">
+            <a href="{% url 'admin_dashboard' %}" class="activo">
+                <i class="bi bi-house-fill"></i><span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'gestion_usuarios' %}">
+                <i class="bi bi-people-fill"></i><span>Gestión de usuarios</span>
+            </a>
+
+            <a href="#">
+                <i class="bi bi-credit-card-fill"></i><span>Planes y pagos</span>
+            </a>
+
+            <a href="#">
+                <i class="bi bi-flower1"></i><span>Agricultores</span>
+            </a>
+
+            <a href="#">
+                <i class="bi bi-file-earmark-text-fill"></i><span>Reportes</span>
+            </a>
+
+            <a href="#">
+                <i class="bi bi-bar-chart-fill"></i><span>Estadísticas</span>
+            </a>
+
+            <a href="#">
+                <i class="bi bi-gear-fill"></i><span>Configuración</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="contenido">
+        <header class="topbar">
+            <h1>Panel de administración</h1>
+            <div class="perfil">
+                <i class="bi bi-person-circle"></i>
+                {{ request.user.username }}
+            </div>
+        </header>
+
+        <main>
+            <section class="bienvenida">
+                <h2>¡Bienvenida, administradora!</h2>
+                <p>Desde aquí puedes supervisar y administrar la plataforma ARVA.</p>
+            </section>
+
+            <section class="tarjetas">
+                <div class="tarjeta">
+                    <i class="bi bi-people-fill"></i>
+                    <h3>{{ total_usuarios }}</h3>
+                    <p>Total de usuarios registrados</p>
+                    <a href="{% url 'gestion_usuarios' %}" class="boton">Gestionar usuarios</a>
+                </div>
+
+                <div class="tarjeta">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <h3>{{ usuarios_activos }}</h3>
+                    <p>Usuarios activos</p>
+                </div>
+
+                <div class="tarjeta">
+                    <i class="bi bi-x-circle-fill"></i>
+                    <h3>{{ usuarios_inactivos }}</h3>
+                    <p>Usuarios inactivos</p>
+                </div>
+            </section>
+
+            <section class="acceso">
+                <h3>Administración de ARVA</h3>
+                <p>Desde este espacio puedes consultar, registrar y actualizar los usuarios de la plataforma.</p>
+                <a href="{% url 'gestion_usuarios' %}" class="boton">
+                    Ir a gestión de usuarios
+                </a>
+            </section>
+        </main>
+
+        <footer>
+            <b>ARVA</b> · Tecnología al servicio del campo
+        </footer>
+    </div>
+</div>
+</body>
+</html>

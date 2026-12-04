@@ -5,186 +5,246 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | ARVA</title>
-    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <title>Panel agrícola | ARVA</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+        body { background: #f3f7f4; color: #1c2b23; }
+
+        .app { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #0c5a30, #073d20);
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        .logo img { width: 48px; height: 48px; object-fit: contain; }
+        .logo h2 { font-size: 27px; }
+
+        .menu { display: flex; flex-direction: column; gap: 9px; }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+
+        .menu a:hover, .menu a.activo { background: #159b50; }
+
+        .menu i { font-size: 20px; }
+        .menu form { margin: 0; }
+        .menu-logout {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: left;
+        }
+        .menu-logout:hover { background: #159b50; }
+
+        .contenido { flex: 1; min-width: 0; }
+
+        .topbar {
+            background: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,.05);
+        }
+
+        .topbar h1 { color: #0a4d2b; font-size: 25px; }
+
+        .perfil { font-weight: bold; color: #0a4d2b; }
+
+        main { padding: 35px; }
+
+        .bienvenida { margin-bottom: 30px; }
+        .bienvenida h2 { color: #0a4d2b; margin-bottom: 9px; }
+        .bienvenida p { color: #65736a; }
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.05);
+        }
+
+        .tarjeta i {
+            font-size: 30px;
+            color: #159b50;
+        }
+
+        .tarjeta h3 { margin: 15px 0 8px; color: #0a4d2b; }
+        .tarjeta p { color: #65736a; font-size: 14px; }
+
+        .acceso {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.05);
+        }
+
+        .acceso h3 { color: #0a4d2b; margin-bottom: 12px; }
+
+        .boton {
+            display: inline-block;
+            background: #159b50;
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 9px;
+            margin-top: 15px;
+        }
+
+        .boton:hover { background: #0a4d2b; }
+
+        footer {
+            padding: 20px 30px;
+            color: #52645a;
+            font-size: 14px;
+        }
+
+        @media(max-width: 750px) {
+            .sidebar { width: 75px; padding: 20px 8px; }
+            .logo h2, .menu span { display: none; }
+            main { padding: 20px; }
+        }
+    </style>
 </head>
 
 <body>
-<div class="dashboard">
+<div class="app">
 
-    <!-- MENÚ LATERAL -->
     <aside class="sidebar">
-
-        <div class="sidebar-logo">
-            <img src="{% static 'img/logo-arva.png' %}" alt="Logo ARVA">
+        <div class="logo">
+            <img src="{% static 'img/logo-arva.png' %}" alt="ARVA">
             <h2>ARVA</h2>
         </div>
 
-        <p class="menu-title">MENÚ PRINCIPAL</p>
+        <nav class="menu">
+            <a href="{% if es_contador %}{% url 'contador_dashboard' %}{% else %}{% url 'dashboard' %}{% endif %}" class="activo">
+                <i class="bi bi-house-fill"></i><span>Dashboard</span>
+            </a>
 
-        <nav class="sidebar-menu">
-            <a href="#" class="active">🏠 Dashboard</a>
-            <a href="/cultivos/">🌱 Cultivos</a>
-            <a href="#">📦 Inventario</a>
-            <a href="#">👨‍🌾 Trabajadores</a>
-            <a href="#">📊 Reportes</a>
-            <a href="#">🤖 Predicciones con IA</a>
-            <a href="#">🌦️ Clima</a>
-            <a href="#">🔔 Notificaciones</a>
-            <a href="#">⚙️ Configuración</a>
-        </nav>
+            <a href="{% url 'listar_cultivos' %}">
+                <i class="bi bi-flower1"></i><span>Cultivos y lotes</span>
+            </a>
 
-        <div class="sidebar-bottom">
-            <a href="#">👤 Perfil</a>
+            <a href="#">
+                <i class="bi bi-people-fill"></i><span>Trabajadores</span>
+            </a>
+
+            <a href="#">
+                <i class="bi bi-box-seam"></i><span>Insumos</span>
+            </a>
+
+            <a href="#">
+                <i class="bi bi-calendar-check"></i><span>Actividades</span>
+            </a>
+
             <form method="POST" action="{% url 'logout' %}">
                 {% csrf_token %}
-                <button type="submit">🚪 Cerrar sesión</button>
+                <button type="submit" class="menu-logout">
+                    <i class="bi bi-box-arrow-right"></i><span>Cerrar sesión</span>
+                </button>
             </form>
-        </div>
-
+        </nav>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="main-content">
+    <div class="contenido">
 
         <header class="topbar">
-            <div>
-                <h2>Dashboard</h2>
-                <p>Resumen general de tu actividad agrícola.</p>
-            </div>
-
-            <div class="user-info">
-                <span>👤</span>
-                <strong>{{ request.user.username }}</strong>
+            <h1>{% if es_contador %}Panel de consulta{% else %}Panel agrícola{% endif %}</h1>
+            <div class="perfil">
+                <i class="bi bi-person-circle"></i>
+                {{ request.user.username }}
             </div>
         </header>
 
-        <!-- BIENVENIDA -->
-        <section class="welcome">
-            <div>
-                <span>GESTIÓN AGRÍCOLA INTELIGENTE</span>
-                <h1>¡Bienvenido a ARVA!</h1>
-                <p>
-                    Administra tus fincas, organiza tus cultivos
-                    y controla tus recursos desde un solo lugar.
-                </p>
-            </div>
-            <img src="{% static 'img/logo-arva.png' %}" alt="ARVA">
-        </section>
+        <main>
+            <section class="bienvenida">
+                <h2>¡Bienvenido a ARVA!</h2>
+                <p>{% if es_contador %}Consulta la información registrada de la operación agrícola.{% else %}Administra y supervisa la información de tu finca agrícola.{% endif %}</p>
+            </section>
 
-        <!-- INDICADORES -->
-        <section class="dashboard-section">
-            <h2>Resumen general</h2>
-            <p>Indicadores principales de tu finca.</p>
-
-            <div class="indicadores-grid">
-
-                <article class="indicador">
-                    <span>🌱</span>
-                    <small>Lotes activos</small>
+            <section class="tarjetas">
+                <div class="tarjeta">
+                    <i class="bi bi-grid-1x2-fill"></i>
                     <h3>{{ total_lotes }}</h3>
-                    <p>Lotes registrados</p>
-                </article>
+                    <p>Lotes activos</p>
+                    <a href="{% url 'listar_cultivos' %}" class="boton">Consultar cultivos</a>
+                </div>
 
-                <article class="indicador">
-                    <span>🌾</span>
-                    <small>Cultivos</small>
+                <div class="tarjeta">
+                    <i class="bi bi-flower1"></i>
                     <h3>{{ total_cultivos }}</h3>
                     <p>Cultivos registrados</p>
-                </article>
+                </div>
 
-                <article class="indicador">
-                    <span>👨‍🌾</span>
-                    <small>Trabajadores</small>
+                <div class="tarjeta">
+                    <i class="bi bi-bounding-box"></i>
+                    <h3>{{ total_hectareas }}</h3>
+                    <p>Hectáreas activas</p>
+                </div>
+
+                <div class="tarjeta">
+                    <i class="bi bi-people-fill"></i>
                     <h3>{{ total_trabajadores }}</h3>
                     <p>Trabajadores activos</p>
-                </article>
+                </div>
 
-                <article class="indicador">
-                    <span>📦</span>
-                    <small>Insumos</small>
+                <div class="tarjeta">
+                    <i class="bi bi-box-seam"></i>
                     <h3>{{ total_insumos }}</h3>
                     <p>Insumos registrados</p>
-                </article>
-
-                <article class="indicador">
-                    <span>📐</span>
-                    <small>Área cultivada</small>
-                    <h3>{{ total_hectareas|floatformat:2 }}</h3>
-                    <p>Hectáreas registradas</p>
-                </article>
-
-                <article class="indicador">
-                    <span>📋</span>
-                    <small>Actividades</small>
-                    <h3>{{ actividades_recientes|length }}</h3>
-                    <p>Últimas actividades</p>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- INFORMACIÓN AGRÍCOLA -->
-
-        <section class="dashboard-informacion">
-
-            <!-- ACTIVIDAD RECIENTE -->
-            <div class="panel-dashboard">
-                <div class="panel-titulo">
-                    <h2>Actividad reciente</h2>
-                    <span>Últimos registros</span>
                 </div>
+            </section>
 
-                {% for actividad in actividades_recientes %}
-                    <div class="actividad-item">
-                        <div class="actividad-icono">🌱</div>
-                        <div>
-                            <strong>{{ actividad.nombre }}</strong>
-                            <p>
-                                Lote: {{ actividad.lote.nombre }}
-                            </p>
-                            <small>{{ actividad.fecha|date:"d/m/Y" }}</small>
-                        </div>
-                    </div>
-                {% empty %}
-                    <p class="sin-datos">
-                        Todavía no hay actividades registradas.
-                    </p>
-                {% endfor %}
-            </div>
+            <section class="acceso">
+                <h3>{% if es_contador %}Consulta de información{% else %}Gestión de cultivos{% endif %}</h3>
+                <p>{% if es_contador %}Puedes consultar los cultivos, lotes y sus detalles. Las funciones de creación, edición y eliminación están reservadas al agricultor.{% else %}Accede a los cultivos y lotes para revisar o actualizar la información de tu finca.{% endif %}</p>
+                <a href="{% url 'listar_cultivos' %}" class="boton">
+                    <i class="bi bi-arrow-right-circle"></i> Ver cultivos y lotes
+                </a>
+            </section>
+        </main>
 
-            <!-- PRÓXIMAS ACTIVIDADES -->
-            <div class="panel-dashboard">
-                <div class="panel-titulo">
-                    <h2>Próximas actividades</h2>
-                    <span>Agenda agrícola</span>
-                </div>
-
-                {% for actividad in proximas_actividades %}
-                    <div class="actividad-item">
-                        <div class="actividad-icono">📅</div>
-                        <div>
-                            <strong>{{ actividad.nombre }}</strong>
-                            <p>
-                                Lote: {{ actividad.lote.nombre }}
-                            </p>
-                            <small>{{ actividad.fecha|date:"d/m/Y" }}</small>
-                        </div>
-                    </div>
-                {% empty %}
-                    <p class="sin-datos">
-                        No hay próximas actividades programadas.
-                    </p>
-                {% endfor %}
-            </div>
-
-        </section>
-
-        <footer class="dashboard-footer">
-            ARVA - Tecnología que hace crecer tu campo
+        <footer>
+            <b>ARVA</b> · Tecnología al servicio del campo
         </footer>
 
-    </main>
+    </div>
 </div>
 </body>
 </html>

@@ -19,17 +19,19 @@
         </div>
 
         <div class="acciones">
-            <a href="{% url 'agregar_trabajador' %}" class="boton">
-                + Registrar trabajador
-            </a>
+            {% if request.usuario_arva.rol == 'Agricultor' %}
+                <a href="{% url 'agregar_trabajador' %}" class="boton">
+                    + Registrar trabajador
+                </a>
 
-            <a href="{% url 'agregar_insumo' %}" class="boton">
-                + Registrar insumo
-            </a>
+                <a href="{% url 'agregar_insumo' %}" class="boton">
+                    + Registrar insumo
+                </a>
 
-            <a href="{% url 'agregar_actividad' %}" class="boton">
-                + Registrar actividad
-            </a>
+                <a href="{% url 'agregar_actividad' %}" class="boton">
+                    + Registrar actividad
+                </a>
+            {% endif %}
 
             <a href="{% url 'listar_cultivos' %}" class="boton-secundario">
                 Volver a cultivos
@@ -72,15 +74,17 @@
                 <p><strong>Teléfono:</strong> {{ trabajador.telefono }}</p>
                 <p><strong>Identificación:</strong> {{ trabajador.identificacion }}</p>
 
-                <div class="acciones">
-                    <a href="{% url 'editar_trabajador' trabajador.id %}" class="boton">
-                        Editar
-                    </a>
+                {% if request.usuario_arva.rol == 'Agricultor' %}
+                    <div class="acciones">
+                        <a href="{% url 'editar_trabajador' trabajador.id %}" class="boton">
+                            Editar
+                        </a>
 
-                    <a href="{% url 'eliminar_trabajador' trabajador.id %}" class="boton-secundario">
-                        Inactivar
-                    </a>
-                </div>
+                        <a href="{% url 'eliminar_trabajador' trabajador.id %}" class="boton-secundario">
+                            Inactivar
+                        </a>
+                    </div>
+                {% endif %}
             </div>
         {% empty %}
             <p>No hay trabajadores asignados a este lote.</p>
@@ -99,15 +103,17 @@
                 <p><strong>Fecha de aplicación:</strong> {{ insumo.fecha_aplicacion }}</p>
                 <p><strong>Observaciones:</strong> {{ insumo.observaciones|default:"Sin observaciones" }}</p>
 
-                <div class="acciones">
-                    <a href="{% url 'editar_insumo' insumo.id %}" class="boton">
-                        Editar
-                    </a>
+                {% if request.usuario_arva.rol == 'Agricultor' %}
+                    <div class="acciones">
+                        <a href="{% url 'editar_insumo' insumo.id %}" class="boton">
+                            Editar
+                        </a>
 
-                    <a href="{% url 'eliminar_insumo' insumo.id %}" class="boton-secundario">
-                        Eliminar
-                    </a>
-                </div>
+                        <a href="{% url 'eliminar_insumo' insumo.id %}" class="boton-secundario">
+                            Eliminar
+                        </a>
+                    </div>
+                {% endif %}
             </div>
         {% empty %}
             <p>No hay insumos registrados para este lote.</p>
@@ -127,15 +133,17 @@
             <p><strong>Responsable:</strong> {{ actividad.responsable|default:"No asignado" }}</p>
             <p><strong>Observaciones:</strong> {{ actividad.observaciones|default:"Sin observaciones" }}</p>
 
-            <div class="acciones">
-                <a href="{% url 'editar_actividad' actividad.id %}" class="boton">
-                    Editar
-                </a>
+            {% if request.usuario_arva.rol == 'Agricultor' %}
+                <div class="acciones">
+                    <a href="{% url 'editar_actividad' actividad.id %}" class="boton">
+                        Editar
+                    </a>
 
-                <a href="{% url 'eliminar_actividad' actividad.id %}" class="boton-secundario">
-                    Eliminar
-                </a>
-            </div>
+                    <a href="{% url 'eliminar_actividad' actividad.id %}" class="boton-secundario">
+                        Eliminar
+                    </a>
+                </div>
+            {% endif %}
         </div>
     {% empty %}
         <p>No hay actividades registradas para este lote.</p>

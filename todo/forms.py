@@ -6,9 +6,6 @@ class TareaForm(forms.ModelForm):
         fields=["tarea"]
 
 
-from .models import UsuarioARVA
-
-
 class UsuarioARVAForm(forms.ModelForm):
 
     class Meta:
@@ -65,25 +62,9 @@ class UsuarioARVAForm(forms.ModelForm):
         }
 
   
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-        rol_actual = self.instance.rol if self.instance.pk else None
-
-        if rol_actual != UsuarioARVA.Rol.CONTADOR:
-            self.fields['rol'].choices = [
-                (valor, texto)
-                for valor, texto in self.fields['rol'].choices
-                if valor != UsuarioARVA.Rol.CONTADOR
-            ]
-
-
-
-
     def clean_correo(self):
-        correo = self.cleaned_data['correo'].strip().lower()
-
-        return correo
+        correo = self.cleaned_data.get('correo')
+        return correo.strip().lower() if correo else None
 
     def clean_nombre(self):
         nombre = self.cleaned_data['nombre'].strip()

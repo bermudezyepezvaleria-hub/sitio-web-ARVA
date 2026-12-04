@@ -1,0 +1,49 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso administrativo | ARVA</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="login-image">
+            <img src="{% static 'img/logo-arva.png' %}" alt="Logo ARVA">
+            <h1>ARVA</h1>
+            <p>Administración y gestión agrícola.</p>
+        </div>
+
+        <div class="login-form">
+            <h2>Panel administrativo</h2>
+            <p>Ingresa tus credenciales de administradora.</p>
+
+            <form method="POST" action="{% url 'admin_login' %}">
+                {% csrf_token %}
+
+                <label>Usuario</label>
+                <input type="text" name="username"
+                       placeholder="Ingresa tu usuario" required>
+
+                <label>Contraseña</label>
+                <input type="password" name="password"
+                       placeholder="Ingresa tu contraseña" required>
+
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+
+                <button type="submit">Ingresar al panel</button>
+            </form>
+
+            <a href="/">Volver al inicio</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

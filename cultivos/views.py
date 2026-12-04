@@ -8,9 +8,11 @@ from .forms import (
     InsumoUtilizadoForm,
     ActividadForm
 )
-
+from todo.models import UsuarioARVA
+from arva.access import rol_requerido
 
 # Mostrar los lotes activos
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR, UsuarioARVA.Rol.CONTADOR)
 def listar_cultivos(request):
     lotes = Lote.objects.filter(activo=True).select_related('cultivo')
 
@@ -20,6 +22,7 @@ def listar_cultivos(request):
 
 
 # Registrar un cultivo
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def agregar_cultivo(request):
     if request.method == 'POST':
         formulario = CultivoForm(request.POST)
@@ -36,6 +39,7 @@ def agregar_cultivo(request):
     })
 
 # Registrar un cultivo desde el formulario de lotes
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def crear_cultivo_rapido(request):
     if request.method == 'POST':
         formulario = CultivoForm(request.POST)
@@ -51,6 +55,7 @@ def crear_cultivo_rapido(request):
     })
 
 # Registrar un lote
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def agregar_lote(request):
     if request.method == 'POST':
         formulario = LoteForm(request.POST)
@@ -68,6 +73,7 @@ def agregar_lote(request):
 
 
 # Ver detalles de un lote
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR, UsuarioARVA.Rol.CONTADOR)
 def detalle_cultivo(request, id):
     lote = get_object_or_404(
         Lote.objects.select_related('cultivo'),
@@ -88,6 +94,7 @@ def detalle_cultivo(request, id):
 
 
 # Editar un lote
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def editar_cultivo(request, id):
     lote = get_object_or_404(Lote, id=id)
 
@@ -107,6 +114,7 @@ def editar_cultivo(request, id):
 
 
 # Inactivar un lote
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def eliminar_cultivo(request, id):
     lote = get_object_or_404(Lote, id=id)
 
@@ -121,6 +129,7 @@ def eliminar_cultivo(request, id):
 
 
 # Reactivar un lote
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def reactivar_lote(request, id):
     lote = get_object_or_404(Lote, id=id)
 
@@ -131,6 +140,7 @@ def reactivar_lote(request, id):
     return redirect('listar_cultivos')
 
 # Registrar un trabajador
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def agregar_trabajador(request):
     if request.method == 'POST':
         formulario = TrabajadorForm(request.POST)
@@ -145,6 +155,7 @@ def agregar_trabajador(request):
     'formulario': formulario
 })
 # registrar insumo
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def agregar_insumo(request):
     if request.method == 'POST':
         formulario = InsumoUtilizadoForm(request.POST)
@@ -158,6 +169,7 @@ def agregar_insumo(request):
         'formulario': formulario
     })
 
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def agregar_actividad(request):
     if request.method == 'POST':
         formulario = ActividadForm(request.POST)
@@ -171,6 +183,7 @@ def agregar_actividad(request):
         'formulario': formulario
     })
 
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def editar_trabajador(request, id):
     trabajador = get_object_or_404(Trabajador, id=id)
 
@@ -187,6 +200,7 @@ def editar_trabajador(request, id):
         'titulo': 'Editar trabajador'
     })
 
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def eliminar_trabajador(request, id):
     trabajador = get_object_or_404(Trabajador, id=id)
 
@@ -199,6 +213,7 @@ def eliminar_trabajador(request, id):
         'trabajador': trabajador
     })
 
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def editar_insumo(request, id):
     insumo = get_object_or_404(InsumoUtilizado, id=id)
 
@@ -214,6 +229,7 @@ def editar_insumo(request, id):
         'formulario': formulario
     })
 
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def eliminar_insumo(request, id):
     insumo = get_object_or_404(InsumoUtilizado, id=id)
 
@@ -225,6 +241,7 @@ def eliminar_insumo(request, id):
         'insumo': insumo
     })
 
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def editar_actividad(request, id):
     actividad = get_object_or_404(Actividad, id=id)
 
@@ -241,6 +258,7 @@ def editar_actividad(request, id):
         'formulario': formulario
     })
 
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def eliminar_actividad(request, id):
     actividad = get_object_or_404(Actividad, id=id)
 

@@ -6,7 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar sesión | ARVA</title>
+
     <link rel="stylesheet" href="{% static 'css/login.css' %}">
+
 </head>
 <body>
 
@@ -14,20 +16,20 @@
 
         <div class="login-image">
             <img src="{% static 'img/logo-arva.png' %}" alt="Logo ARVA">
-            <h1>Bienvenido a ARVA</h1>
-            <p>La tecnología que hace crecer tu campo.</p>
+            <h1>ARVA</h1>
+            <p>Gestión agrícola para tu equipo.</p>
         </div>
 
         <div class="login-form">
             <h2>Iniciar sesión</h2>
-            <p>Ingresa tus credenciales para continuar.</p>
+            <p>Ingresa a tu cuenta de agricultor o contador.</p>
 
-            <form method="POST">
+            <form method="POST" action="{% url 'login' %}">
                 {% csrf_token %}
 
-                <label>Usuario</label>
+                <label>Usuario o correo electrónico</label>
                 <input type="text" name="username"
-                       placeholder="Ingresa tu usuario" required>
+                       placeholder="Ingresa tu usuario o correo" required>
 
                 <label>Contraseña</label>
                 <input type="password" name="password"
@@ -37,7 +39,7 @@
                     <p class="error">{{ error }}</p>
                 {% endif %}
 
-                <button type="submit">Ingresar</button>
+                <button type="submit">Iniciar sesión</button>
             </form>
 
             <a href="/">Volver al inicio</a>

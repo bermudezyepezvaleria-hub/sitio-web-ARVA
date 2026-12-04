@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 class Tarea(models.Model):
     tarea=models.CharField(max_length=100)
@@ -5,11 +6,6 @@ class Tarea(models.Model):
         return self.tarea
 
 # Create your models here.
-
-
-from django.db import models
-
-
 class UsuarioARVA(models.Model):
 
     # ==========================================
@@ -50,7 +46,18 @@ class UsuarioARVA(models.Model):
     correo = models.EmailField(
         max_length=254,
         unique=True,
+        blank=True,
+        null=True,
         verbose_name='Correo electrónico'
+    )
+
+    usuario_django = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='perfil_arva',
+        verbose_name='Cuenta de Django',
     )
 
     # ==========================================

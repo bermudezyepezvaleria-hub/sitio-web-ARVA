@@ -1,0 +1,32 @@
+{% load static %}
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        <img src="{% static 'img/logo-arva.png' %}" alt="Logo ARVA">
+        <h2>ARVA</h2>
+    </div>
+
+    <p class="menu-title">MENÚ PRINCIPAL</p>
+
+    <nav class="sidebar-menu">
+        <a href="{% if request.usuario_arva.rol == 'Contador' %}{% url 'contador_dashboard' %}{% else %}{% url 'dashboard' %}{% endif %}" class="{% if active_menu == 'dashboard' %}active{% endif %}">🏠 Dashboard</a>
+        <a href="{% url 'listar_cultivos' %}" class="{% if active_menu == 'cultivos' %}active{% endif %}">🌱 Cultivos</a>
+        <a href="#">📦 Inventario</a>
+        <a href="#">👨‍🌾 Trabajadores</a>
+        <a href="#">📊 Reportes</a>
+        <a href="#">🤖 Predicciones con IA</a>
+        <a href="#">🌦️ Clima</a>
+        <a href="#">🔔 Notificaciones</a>
+        <a href="#">⚙️ Configuración</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="#">👤 Perfil</a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">🚪 Cerrar sesión</button>
+        </form>
+    </div>
+
+</aside>

@@ -13,53 +13,12 @@
 
 <div class="dashboard">
 
-    <!-- MENÚ LATERAL -->
-    <aside class="sidebar">
-
-        <div class="sidebar-logo">
-            <img src="{% static 'img/logo-arva.png' %}" alt="Logo ARVA">
-            <h2>ARVA</h2>
-        </div>
-
-        <p class="menu-title">MENÚ PRINCIPAL</p>
-
-        <nav class="sidebar-menu">
-            <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
-            <a href="{% url 'listar_cultivos' %}" class="active">🌱 Cultivos</a>
-            <a href="#">📦 Inventario</a>
-            <a href="#">👨‍🌾 Trabajadores</a>
-            <a href="#">📊 Reportes</a>
-            <a href="#">🤖 Predicciones con IA</a>
-            <a href="#">🌦️ Clima</a>
-            <a href="#">🔔 Notificaciones</a>
-            <a href="#">⚙️ Configuración</a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <a href="#">👤 Perfil</a>
-
-            <form method="POST" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit">🚪 Cerrar sesión</button>
-            </form>
-        </div>
-
-    </aside>
+    {% include 'cultivos/partials/sidebar_agricultor.html' with active_menu='cultivos' %}
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="main-content">
 
-        <header class="topbar">
-            <div>
-                <h2>Gestión de Cultivos</h2>
-                <p>Administra y supervisa los lotes de tu finca agrícola.</p>
-            </div>
-
-            <div class="user-info">
-                <span>👤</span>
-                <strong>{{ request.user.username }}</strong>
-            </div>
-        </header>
+        {% include 'cultivos/partials/topbar_agricultor.html' with titulo_pagina='Gestión de Cultivos' descripcion_pagina='Administra y supervisa los lotes de tu finca agrícola.' %}
 
         <!-- BUSCADOR Y FILTROS -->
         <section class="filtros">
@@ -78,9 +37,9 @@
             <div class="encabezado-cultivos">
     <h2>Mis lotes</h2>
 
-    <a href="{% url 'agregar_lote' %}" class="boton">
-        + Nuevo lote
-    </a>
+    {% if request.usuario_arva.rol == 'Agricultor' %}
+        <a href="{% url 'agregar_lote' %}" class="boton">+ Nuevo lote</a>
+    {% endif %}
 </div>
 
             <div class="lista-cultivos" id="listaLotes">
@@ -114,8 +73,10 @@
 
                         <div class="acciones">
                             <a href="{% url 'detalle_cultivo' lote.id %}">Ver detalles</a>
-                            <a href="{% url 'editar_cultivo' lote.id %}">Editar</a>
-                            <a href="{% url 'eliminar_cultivo' lote.id %}">Inactivar</a>
+                            {% if request.usuario_arva.rol == 'Agricultor' %}
+                                <a href="{% url 'editar_cultivo' lote.id %}">Editar</a>
+                                <a href="{% url 'eliminar_cultivo' lote.id %}">Inactivar</a>
+                            {% endif %}
                         </div>
 
                     </article>

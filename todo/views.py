@@ -1,15 +1,18 @@
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.views.decorators.http import require_POST
 
 from .models import Tarea, UsuarioARVA
 from .forms import TareaForm, UsuarioARVAForm
+from arva.access import rol_requerido
 
 
 # =====================================================
 # GESTIÓN DE TAREAS
 # =====================================================
 
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR, UsuarioARVA.Rol.CONTADOR)
 def home(request):
     tareas = Tarea.objects.all()
 
@@ -20,6 +23,7 @@ def home(request):
     return render(request, 'todo/tareas.html', contexto)
 
 
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def agregar(request):
     if request.method == 'POST':
         form = TareaForm(request.POST)
@@ -38,6 +42,7 @@ def agregar(request):
 
 
 @require_POST
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def eliminar(request, tarea_id):
     tarea = get_object_or_404(Tarea, id=tarea_id)
     tarea.delete()
@@ -45,6 +50,7 @@ def eliminar(request, tarea_id):
     return redirect('home')
 
 
+@rol_requerido(UsuarioARVA.Rol.AGRICULTOR)
 def editar(request, tarea_id):
     tarea = get_object_or_404(Tarea, id=tarea_id)
 
@@ -66,8 +72,10 @@ def editar(request, tarea_id):
 
 # =====================================================
 # GESTIÓN DE USUARIOS ARVA
+# SOLO ADMINISTRADORES
 # =====================================================
 
+@rol_requerido(UsuarioARVA.Rol.ADMINISTRADOR, login_url='admin_login')
 def gestion_usuarios(request):
 
     usuarios = UsuarioARVA.objects.all()
@@ -117,6 +125,7 @@ def gestion_usuarios(request):
 # AGREGAR USUARIO
 # =====================================================
 
+@rol_requerido(UsuarioARVA.Rol.ADMINISTRADOR, login_url='admin_login')
 def agregar_usuario(request):
 
     if request.method == 'POST':
@@ -154,6 +163,7 @@ def agregar_usuario(request):
 # EDITAR USUARIO
 # =====================================================
 
+@rol_requerido(UsuarioARVA.Rol.ADMINISTRADOR, login_url='admin_login')
 def editar_usuario(request, id):
 
     usuario = get_object_or_404(UsuarioARVA, id=id)
@@ -196,6 +206,7 @@ def editar_usuario(request, id):
 # VER INFORMACIÓN DEL USUARIO
 # =====================================================
 
+@rol_requerido(UsuarioARVA.Rol.ADMINISTRADOR, login_url='admin_login')
 def ver_usuario(request, id):
 
     usuario = get_object_or_404(UsuarioARVA, id=id)
@@ -211,6 +222,7 @@ def ver_usuario(request, id):
 # ELIMINAR USUARIO
 # =====================================================
 
+@rol_requerido(UsuarioARVA.Rol.ADMINISTRADOR, login_url='admin_login')
 @require_POST
 def eliminar_usuario(request, id):
 
@@ -232,6 +244,7 @@ def eliminar_usuario(request, id):
 # CAMBIAR ESTADO DEL USUARIO
 # =====================================================
 
+@rol_requerido(UsuarioARVA.Rol.ADMINISTRADOR, login_url='admin_login')
 @require_POST
 def cambiar_estado(request, id):
 

@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ARVA</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'cultivos/css/estilos.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    {% include 'cultivos/partials/sidebar_agricultor.html' with active_menu='dashboard' %}
+
+    <main class="main-content">
+        {% include 'cultivos/partials/topbar_agricultor.html' with titulo_pagina='Dashboard' descripcion_pagina='Resumen general de tu finca agrícola.' %}
+
+        <section class="dashboard-section">
+            <h2>Resumen de la finca</h2>
+            <p>Consulta la actividad y los recursos registrados en ARVA.</p>
+
+            <div class="indicadores-grid">
+                <article class="indicador">
+                    <span aria-hidden="true">🌱</span>
+                    <small>Lotes activos</small>
+                    <h3>{{ total_lotes }}</h3>
+                    <p>Lotes actualmente activos</p>
+                </article>
+
+                <article class="indicador">
+                    <span aria-hidden="true">🌾</span>
+                    <small>Cultivos registrados</small>
+                    <h3>{{ total_cultivos }}</h3>
+                    <p>Cultivos registrados en la finca</p>
+                </article>
+
+                <article class="indicador">
+                    <span aria-hidden="true">📐</span>
+                    <small>Hectáreas activas</small>
+                    <h3>{{ total_hectareas }}</h3>
+                    <p>Área total de los lotes activos</p>
+                </article>
+
+                <article class="indicador">
+                    <span aria-hidden="true">👨‍🌾</span>
+                    <small>Trabajadores activos</small>
+                    <h3>{{ total_trabajadores }}</h3>
+                    <p>Trabajadores registrados como activos</p>
+                </article>
+
+                <article class="indicador">
+                    <span aria-hidden="true">📦</span>
+                    <small>Insumos registrados</small>
+                    <h3>{{ total_insumos }}</h3>
+                    <p>Insumos utilizados en la finca</p>
+                </article>
+            </div>
+
+            <a href="{% url 'listar_cultivos' %}" class="boton">Ver cultivos y lotes</a>
+        </section>
+
+        <footer class="dashboard-footer">
+            ARVA - Tecnología que hace crecer tu campo
+        </footer>
+    </main>
+
+</div>
+
+</body>
+</html>
