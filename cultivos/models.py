@@ -6,7 +6,7 @@ class Cultivo(models.Model):
     nombre = models.CharField(max_length=100)
     tipo = models.CharField(max_length=100)
     variedad = models.CharField(max_length=100, blank=True)
-    fecha_siembra = models.DateField()
+    fecha_siembra = models.DateField(null=True, blank=True)
     estado = models.CharField(max_length=50)
     descripcion = models.TextField(blank=True)
 
@@ -15,6 +15,10 @@ class Cultivo(models.Model):
 
 
 class Lote(models.Model):
+    class UnidadArea(models.TextChoices):
+        HECTAREAS = 'ha', 'Hectáreas (ha)'
+        METROS_CUADRADOS = 'm2', 'Metros cuadrados (m²)'
+
     cultivo = models.ForeignKey(
         Cultivo,
         on_delete=models.CASCADE,
@@ -22,6 +26,11 @@ class Lote(models.Model):
     )
     nombre = models.CharField(max_length=100)
     area = models.DecimalField(max_digits=10, decimal_places=2)
+    unidad_area = models.CharField(
+        max_length=2,
+        choices=UnidadArea.choices,
+        default=UnidadArea.HECTAREAS,
+    )
     ubicacion = models.CharField(max_length=150)
     fecha_registro = models.DateField(auto_now_add=True)
     fecha_siembra = models.DateField(null=True, blank=True)

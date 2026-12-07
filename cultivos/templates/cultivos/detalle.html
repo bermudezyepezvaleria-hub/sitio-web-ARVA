@@ -46,7 +46,7 @@
         <p><strong>Cultivo:</strong> {{ cultivo.nombre }}</p>
         <p><strong>Tipo:</strong> {{ cultivo.tipo }}</p>
         <p><strong>Variedad:</strong> {{ cultivo.variedad|default:"No especificada" }}</p>
-        <p><strong>Área:</strong> {{ lote.area }} hectáreas</p>
+        <p><strong>Área:</strong> {{ lote.area }} {{ lote.get_unidad_area_display }}</p>
         <p><strong>Ubicación:</strong> {{ lote.ubicacion }}</p>
         <p><strong>Fecha de siembra:</strong> {{ lote.fecha_siembra|default:"No registrada" }}</p>
         <p><strong>Cosecha estimada:</strong> {{ lote.fecha_cosecha_estimada|default:"No registrada" }}</p>

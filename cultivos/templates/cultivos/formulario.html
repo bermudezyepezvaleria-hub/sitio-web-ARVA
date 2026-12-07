@@ -19,6 +19,11 @@
                 Registra la información de tu lote agrícola.
             </p>
         </div>
+        {% if titulo == 'Registrar nuevo lote' %}
+            <a href="{% url 'listar_cultivos' %}" class="boton-secundario">
+                Volver a gestión de cultivos
+            </a>
+        {% endif %}
     </header>
 
     <div class="tarjeta formulario-lote">
